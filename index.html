@@ -297,6 +297,25 @@
     }
 
     loadMatches();
+    async function syncWallet() {
+  const savedUser = JSON.parse(localStorage.getItem('playerUser') || 'null');
+  const walletEl = document.querySelector('.wallet');
+  if (!savedUser || !walletEl) return;
+
+  try {
+    const res = await fetch(`/api/users/${savedUser.id}`);
+    if (!res.ok) return;
+
+    const freshUser = await res.json();
+    localStorage.setItem('playerUser', JSON.stringify(freshUser));
+    walletEl.innerText = `Wallet: ₹${freshUser.walletBalance} • ${freshUser.ign}`;
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+syncWallet();
+
   </script>
 </body>
 </html>

@@ -176,7 +176,6 @@
             <input id="roomPass" type="text" placeholder="FF2026" />
           </div>
 
-<!-- ---> PASTE THIS HERE <--- -->
 <div>
   <label>Admin Passcode</label>
   <input id="adminKey" type="password" placeholder="Enter admin passcode" required />
@@ -185,13 +184,31 @@
           <div>
             <label>Room Password</label>
             <input id="roomPass" type="text" placeholder="FF2026" />
+                
+    <div class="box">
+      <h2>Pending Deposits (UPI)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Player</th>
+            <th>Amount</th>
+            <th>UTR</th>
+            <th>Status / Action</th>
+          </tr>
+        </thead>
+        <tbody id="depositsBody"></tbody>
+      </table>
+    </div>
+
           </div>
+
         </div>
         <button type="submit" class="btn">Publish Match</button>
       </form>
     </div>
 
-    <!-- ---> PASTE PART 1 HERE <--- -->
+  
     <div class="box">
       <h2>Registered Teams</h2>
       <table>
@@ -237,7 +254,7 @@
       </table>
     </div>
   </div>
-  <!-- PASTE THE STEP 2 SCRIPT HERE -->
+
   <script>
     const adminForm = document.querySelector('form');
 
@@ -274,6 +291,50 @@
         alert('Failed to publish match. Check if server.js is running.');
       }
     });
+        // ---> PASTE JS HERE <---
+    async function loadDeposits() {
+      const tbody = document.getElementById('depositsBody');
+      if (!tbody) return;
+
+      const res = await fetch('/api/deposits');
+      if (!res.ok) return;
+
+      const deposits = await res.json();
+      tbody.innerHTML = '';
+
+      deposits.forEach((d) => {
+        const action = d.status === 'approved'
+          ? 'Approved'
+          : `<button onclick="approveDeposit(${d.id})">Approve ₹${d.amount}</button>`;
+
+        tbody.innerHTML += `
+          <tr>
+            <td>#${d.id}</td>
+            <td>${d.ign}</td>
+            <td>₹${d.amount}</td>
+            <td>${d.utr}</td>
+            <td>${action}</td>
+          </tr>
+        `;
+      });
+    }
+
+    async function approveDeposit(id) {
+      const adminKey = prompt('Enter Admin Passcode:');
+      if (!adminKey) return;
+
+      const res = await fetch(`/api/deposits/${id}/approve`, {
+        method: 'POST',
+        headers: { 'x-admin-key': adminKey }
+      });
+
+      const data = await res.json();
+      alert(data.message);
+      if (res.ok) loadDeposits();
+    }
+
+    loadDeposits();
+
   </script>
 
 </body>

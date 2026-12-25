@@ -6,6 +6,53 @@ const fs = require('fs');
 const app = express();
 const PORT = 3000;
 const DATA_FILE = path.join(__dirname, 'data.json');
+const Razorpay = require('razorpay');
+const crypto = require('crypto');
+
+const razorpay = new Razorpay({
+  key_id: process.env.RAZORPAY_KEY_ID,
+  key_secret: process.env.RAZORPAY_KEY_SECRET
+});
+
+// Create a payment order
+app.post('/api/create-order', async (req, res) => {
+  const { amount } = req.body; // in Rupees
+  try {
+    const order = await razorpay.orders.create({
+      amount: Number(amount) * 100, // Razorpay uses paise
+      currency: 'INR',
+      receipt: `rcpt_${Date.now()}`
+    });
+    res.json({ orderId: order.id, amount: order.amount, keyId: process.env.RAZORPAY_KEY_ID });
+  } catch (err) {
+    res.status(500).json({ message: 'Order creation failed' });
+  }
+});
+
+// Verify payment & credit wallet
+app.post('/api/verify-payment', (req, res) => {
+  const { userId, amount, razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
+
+  const sign = razorpay_order_id + '|' + razorpay_payment_id;
+  const expectedSign = crypto
+    .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
+    .update(sign)
+    .digest('hex');
+
+  if (expectedSign !== razorpay_signature) {
+    return res.status(400).json({ message: 'Invalid payment signature' });
+  }
+
+  const data = readData();
+  const user = (data.users || []).find((u) => String(u.id) === String(userId));
+  if (!user) return res.status(404).json({ message: 'User not found' });
+
+  user.walletBalance += Number(amount);
+  writeData(data);
+
+  res.json({ message: 'Wallet topped up!', user });
+});
+
 
 app.use(cors());
 app.use(express.json());
@@ -159,7 +206,53 @@ app.get('/api/registrations', (req, res) => {
   const data = readData();
   res.json(data.registrations || []);
 });
-// ---> END OF PART 1 <---
+const Razorpay = require('razorpay');
+const crypto = require('crypto');
+
+const razorpay = new Razorpay({
+  key_id: process.env.RAZORPAY_KEY_ID,
+  key_secret: process.env.RAZORPAY_KEY_SECRET
+});
+
+// Create a payment order
+app.post('/api/create-order', async (req, res) => {
+  const { amount } = req.body; // in Rupees
+  try {
+    const order = await razorpay.orders.create({
+      amount: Number(amount) * 100, // Razorpay uses paise
+      currency: 'INR',
+      receipt: `rcpt_${Date.now()}`
+    });
+    res.json({ orderId: order.id, amount: order.amount, keyId: process.env.RAZORPAY_KEY_ID });
+  } catch (err) {
+    res.status(500).json({ message: 'Order creation failed' });
+  }
+});
+
+// Verify payment & credit wallet
+app.post('/api/verify-payment', (req, res) => {
+  const { userId, amount, razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
+
+  const sign = razorpay_order_id + '|' + razorpay_payment_id;
+  const expectedSign = crypto
+    .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
+    .update(sign)
+    .digest('hex');
+
+  if (expectedSign !== razorpay_signature) {
+    return res.status(400).json({ message: 'Invalid payment signature' });
+  }
+
+  const data = readData();
+  const user = (data.users || []).find((u) => String(u.id) === String(userId));
+  if (!user) return res.status(404).json({ message: 'User not found' });
+
+  user.walletBalance += Number(amount);
+  writeData(data);
+
+  res.json({ message: 'Wallet topped up!', user });
+});
+npm 
 
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
