@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join Match - ApexArena</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0b0e14;
+      color: #f1f5f9;
+      padding: 1.5rem 1rem;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .back-btn {
+      display: inline-block;
+      color: #94a3b8;
+      text-decoration: none;
+      margin-bottom: 1.25rem;
+      font-weight: 600;
+    }
+
+    .back-btn:hover {
+      color: #f97316;
+    }
+
+    .box {
+      background: #131823;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(249, 115, 22, 0.2);
+      color: #fb923c;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.75rem;
+      color: #f97316;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+      background: #0b0e14;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .details-grid div span {
+      display: block;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .details-grid div strong {
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .rules-list {
+      padding-left: 1.2rem;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .room-notice {
+      background: rgba(234, 179, 8, 0.12);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      color: #fde047;
+      padding: 0.85rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .input-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 0.35rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0b0e14;
+      color: #fff;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #f97316;
+    }
+
+    .btn-confirm {
+      width: 100%;
+      background: #22c55e;
+      color: #052e16;
+      border: none;
+      padding: 0.85rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .btn-confirm:hover {
+      background: #16a34a;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <a href="index.html" class="back-btn">← Back to Tournaments</a>
+
+    <!-- Match Details -->
+    <div class="box">
+      <span class="badge">Free Fire • Squad</span>
+      <h1>Bermuda Clash Squad</h1>
+
+      <div class="details-grid">
+        <div><span>Map</span><strong>Bermuda</strong></div>
+        <div><span>Entry Fee</span><strong>₹20</strong></div>
+        <div><span>Prize Pool</span><strong>₹500</strong></div>
+        <div><span>Per Kill</span><strong>₹10</strong></div>
+        <div><span>Match Time</span><strong>Today, 8:00 PM</strong></div>
+      </div>
+
+      <h2>Match Rules</h2>
+      <ul class="rules-list">
+        <li>Do not share the Room ID & Password with anyone outside your team.</li>
+        <li>Teaming, hacking, or using emulators is strictly prohibited.</li>
+        <li>Players must join the custom room 10 minutes before the match starts.</li>
+        <li>Winning prize will be credited to your ApexArena wallet after verification.</li>
+      </ul>
+
+      <div class="room-notice">
+        🔒 <strong>Room ID & Password</strong> will be revealed here 15 minutes before the match starts for registered players only.
+      </div>
+    </div>
+
+    <!-- Registration Form -->
+    <div class="box">
+      <h2>Enter Team Details</h2>
+      <form action="index.html">
+        <div class="input-group">
+          <label>Team Name</label>
+          <input  id="teamName" type="text" placeholder="e.g. Squad Hunters" required />
+        </div>
+
+        <div class="input-group">
+          <label>Captain In-Game Name (IGN) & UID</label>
+          <input  id="captainUid" type="text" placeholder="e.g. ProSniper99 (1234567890)" required />
+        </div>
+
+        <div class="input-group">
+          <label>Player 2 UID (Optional for Solo)</label>
+          <input type="text" placeholder="Enter Player 2 UID" />
+        </div>
+
+        <div class="input-group">
+          <label>Player 3 UID (Optional for Solo/Duo)</label>
+          <input type="text" placeholder="Enter Player 3 UID" />
+        </div>
+
+        <div class="input-group">
+          <label>Player 4 UID (Optional for Solo/Duo)</label>
+          <input type="text" placeholder="Enter Player 4 UID" />
+        </div>
+
+        <button type="submit" class="btn-confirm">Confirm & Join Match (₹20)</button>
+      </form>
+      <div id="room-result" class="room-notice" style="display: none; margin-top: 1rem;"></div>
+
+    </div>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const tournamentId = params.get('id') || '1';
+    const joinForm = document.querySelector('form');
+    const roomResult = document.getElementById('room-result');
+
+    joinForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const payload = {
+        tournamentId,
+        teamName: document.getElementById('teamName').value.trim(),
+        captainUid: document.getElementById('captainUid').value.trim()
+      };
+
+      try {
+        const res = await fetch('/api/join', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.message || `HTTP ${res.status}`);
+        }
+
+        roomResult.style.display = 'block';
+        roomResult.innerHTML = `
+          <strong>${data.message}</strong><br />
+          Room ID: <strong>${data.roomId}</strong> | Password: <strong>${data.roomPass}</strong>
+        `;
+        joinForm.reset();
+      } catch (err) {
+        console.error(err);
+        roomResult.style.display = 'block';
+        roomResult.innerHTML = `Could not join match: ${err.message}`;
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexArena - Free Fire & BGMI Tournaments</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0b0e14;
+      color: #f1f5f9;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: #131823;
+      border-bottom: 1px solid #1f2937;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .logo span {
+      color: #f97316;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .wallet {
+      background: #1e293b;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 600;
+      color: #22c55e;
+    }
+
+    .btn-nav {
+      background: #334155;
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 span {
+      color: #f97316;
+    }
+
+    .hero p {
+      color: #94a3b8;
+      margin-bottom: 1.5rem;
+    }
+
+    .game-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      background: #1e293b;
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .tab.active, .tab:hover {
+      background: #f97316;
+      color: #fff;
+    }
+
+    /* Cards Grid */
+    .container {
+      max-width: 1100px;
+      margin: 1rem auto 3rem;
+      padding: 0 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #131823;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .badge.ff {
+      background: rgba(249, 115, 22, 0.2);
+      color: #fb923c;
+    }
+
+    .badge.bgmi {
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+    }
+
+    .card-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      background: #0b0e14;
+      padding: 0.75rem;
+      border-radius: 8px;
+    }
+
+    .slots {
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .btn-join {
+      background: #f97316;
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      display: block;
+    }
+
+    .btn-join:hover {
+      background: #ea580c;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: #64748b;
+      border-top: 1px solid #1f2937;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">⚡ Apex<span>Arena</span></div>
+    <div class="nav-right">
+      <div class="wallet">Wallet: ₹100</div>
+      <a href="login.html" class="btn-nav">Login / Sign Up</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Play Custom Rooms. <span>Win Real Cash.</span></h1>
+    <p>Join daily Free Fire & BGMI Solo, Duo, and Squad tournaments.</p>
+    <div class="game-tabs">
+      <a href="#" class="tab active">All Games</a>
+      <a href="#" class="tab">Free Fire</a>
+      <a href="#" class="tab">BGMI</a>
+    </div>
+  </section>
+
+  <!-- Tournaments Grid -->
+  <main class="container">
+    <div class="grid">
+
+      <!-- Card 1: Free Fire -->
+      <div class="card">
+        <span class="badge ff">Free Fire • Squad</span>
+        <h3>Bermuda Clash Squad</h3>
+        <div class="card-info">
+          <div><strong>Map:</strong> Bermuda</div>
+          <div><strong>Prize:</strong> ₹500</div>
+          <div><strong>Per Kill:</strong> ₹10</div>
+          <div><strong>Time:</strong> Today, 8:00 PM</div>
+        </div>
+        <div class="slots">Slots: 32 / 48 Joined</div>
+        <a href="join.html" class="btn-join">Join (₹20)</a>
+      </div>
+
+      <!-- Card 2: BGMI -->
+      <div class="card">
+        <span class="badge bgmi">BGMI • Squad</span>
+        <h3>Erangel Pro Scrims</h3>
+        <div class="card-info">
+          <div><strong>Map:</strong> Erangel</div>
+          <div><strong>Prize:</strong> ₹1,200</div>
+          <div><strong>Per Kill:</strong> ₹20</div>
+          <div><strong>Time:</strong> Today, 9:00 PM</div>
+        </div>
+        <div class="slots">Slots: 64 / 100 Joined</div>
+        <a href="join.html" class="btn-join">Join (₹30)</a>
+      </div>
+
+      <!-- Card 3: Free Fire Solo -->
+      <div class="card">
+        <span class="badge ff">Free Fire • Solo</span>
+        <h3>Free Solo Rush</h3>
+        <div class="card-info">
+          <div><strong>Map:</strong> Purgatory</div>
+          <div><strong>Prize:</strong> ₹100</div>
+          <div><strong>Per Kill:</strong> ₹5</div>
+          <div><strong>Time:</strong> Tomorrow, 5:00 PM</div>
+        </div>
+        <div class="slots">Slots: 40 / 48 Joined</div>
+        <a href="join.html" class="btn-join">Join (Free)</a>
+        <a href="admin.html" class="btn-nav">Admin</a>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 ApexArena Esports. All rights reserved.</p>
+  </footer>
+    <script>
+    async function loadMatches() {
+      const grid = document.querySelector('.grid');
+
+      try {
+        const res = await fetch('/api/tournaments');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const matches = await res.json();
+        grid.innerHTML = '';
+
+        matches.forEach((m) => {
+          const badgeClass = m.game === 'BGMI' ? 'bgmi' : 'ff';
+          const feeText = Number(m.entryFee) === 0 ? 'Free' : `₹${m.entryFee}`;
+
+          grid.innerHTML += `
+            <div class="card">
+              <span class="badge ${badgeClass}">${m.game} • ${m.mode}</span>
+              <h3>${m.title}</h3>
+              <div class="card-info">
+                <div><strong>Map:</strong> ${m.map}</div>
+                <div><strong>Prize:</strong> ₹${m.prizePool}</div>
+                <div><strong>Per Kill:</strong> ₹${m.perKill ?? 10}</div>
+                <div><strong>Slots:</strong> ${m.slotsFilled}/${m.maxSlots}</div>
+              </div>
+              <a href="join.html?id=${m.id}" class="btn-join">Join (${feeText})</a>
+            </div>
+          `;
+        });
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    loadMatches();
+  </script>
+</body>
+</html>
+
+   

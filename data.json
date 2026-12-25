@@ -1,0 +1,33 @@
+{
+  "tournaments": [
+    {
+      "id": 1,
+      "game": "Free Fire",
+      "mode": "Squad",
+      "title": "Bermuda Clash Squad",
+      "map": "Bermuda",
+      "entryFee": 20,
+      "prizePool": 500,
+      "perKill": 10,
+      "slotsFilled": 32,
+      "maxSlots": 48,
+      "roomId": "88492011",
+      "roomPass": "FF2026"
+    },
+    {
+      "id": 2,
+      "game": "BGMI",
+      "mode": "Squad",
+      "title": "Erangel Pro Scrims",
+      "map": "Erangel",
+      "entryFee": 30,
+      "prizePool": 1200,
+      "perKill": 20,
+      "slotsFilled": 64,
+      "maxSlots": 100,
+      "roomId": "44910234",
+      "roomPass": "BGMI99"
+    }
+  ],
+  "registrations": []
+}

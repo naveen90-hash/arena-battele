@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel - ApexArena</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0b0e14;
+      color: #f1f5f9;
+      padding: 1.5rem 1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .logo span {
+      color: #f97316;
+    }
+
+    .back-link {
+      color: #94a3b8;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-link:hover {
+      color: #f97316;
+    }
+
+    .box {
+      background: #131823;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      color: #f97316;
+      margin-bottom: 1rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 0.35rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.65rem;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0b0e14;
+      color: #fff;
+    }
+
+    .btn-save {
+      margin-top: 1rem;
+      background: #f97316;
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-save:hover {
+      background: #ea580c;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.75rem;
+      border-bottom: 1px solid #1f2937;
+    }
+
+    th {
+      color: #94a3b8;
+    }
+
+    .status {
+      color: #fde047;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="topbar">
+      <div class="logo">⚡ Apex<span>Arena</span> Admin</div>
+      <a href="index.html" class="back-link">← Back to Arena</a>
+    </div>
+
+    <div class="box">
+      <h2>Create Match & Set Room Details</h2>
+      <form action="index.html">
+        <div class="form-grid">
+          <div>
+            <label>Game</label>
+            <select required>
+              <option value="Free Fire">Free Fire</option>
+              <option value="BGMI">BGMI</option>
+            </select>
+          </div>
+          <div>
+            <label>Mode</label>
+            <select required>
+              <option value="Solo">Solo</option>
+              <option value="Duo">Duo</option>
+              <option value="Squad">Squad</option>
+            </select>
+          </div>
+          <div>
+            <label>Match Title</label>
+            <input id="title" type="text" placeholder="e.g. Bermuda Night Scrims" required />
+          </div>
+          <div>
+            <label>Map</label>
+            <input id="map"  type="text" placeholder="e.g. Bermuda / Erangel" required />
+          </div>
+          <div>
+            <label>Entry Fee (₹)</label>
+            <input id="entryFee" type="number" placeholder="20" min="0" required />
+          </div>
+          <div>
+            <label>Prize Pool (₹)</label>
+            <input id="entryFee" type="number" placeholder="500" min="0" required />
+          </div>
+          <div>
+            <label>Room ID</label>
+            <input id="roomId" type="text" placeholder="88492011" />
+          </div>
+          <div>
+            <label>Room Password</label>
+            <input id="roomPass" type="text" placeholder="FF2026" />
+          </div>
+
+<!-- ---> PASTE THIS HERE <--- -->
+<div>
+  <label>Admin Passcode</label>
+  <input id="adminKey" type="password" placeholder="Enter admin passcode" required />
+</div>
+
+          <div>
+            <label>Room Password</label>
+            <input id="roomPass" type="text" placeholder="FF2026" />
+          </div>
+        </div>
+        <button type="submit" class="btn">Publish Match</button>
+      </form>
+    </div>
+
+    <!-- ---> PASTE PART 1 HERE <--- -->
+    <div class="box">
+      <h2>Registered Teams</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Match ID</th>
+            <th>Team Name</th>
+            <th>Captain UID</th>
+            <th>Joined At</th>
+          </tr>
+        </thead>
+        <tbody id="registrationsBody"></tbody>
+        </table>
+   </div>
+
+      <h2>Pending Payout & Result Queue</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Player / Team</th>
+            <th>Match</th>
+            <th>Kills</th>
+            <th>Payout</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Squad Hunters</td>
+            <td>Bermuda Clash Squad</td>
+            <td>9</td>
+            <td>₹340</td>
+            <td class="status">Pending Review</td>
+          </tr>
+          <tr>
+            <td>ClutchKings</td>
+            <td>Erangel Pro Scrims</td>
+            <td>12</td>
+            <td>₹640</td>
+            <td class="status">Pending Review</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- PASTE THE STEP 2 SCRIPT HERE -->
+  <script>
+    const adminForm = document.querySelector('form');
+
+    adminForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const payload = {
+        game: document.getElementById('game').value,
+        mode: document.getElementById('mode').value,
+        title: document.getElementById('title').value.trim(),
+        map: document.getElementById('map').value.trim(),
+        entryFee: Number(document.getElementById('entryFee').value),
+        prizePool: Number(document.getElementById('prizePool').value),
+        perKill: 10,
+        roomId: document.getElementById('roomId').value.trim(),
+        roomPass: document.getElementById('roomPass').value.trim()
+      };
+
+      try {
+        const res = await fetch('/api/tournaments', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        alert('Match published to server!');
+        window.location.href = 'index.html';
+      } catch (err) {
+        console.error(err);
+        alert('Failed to publish match. Check if server.js is running.');
+      }
+    });
+  </script>
+
+</body>
+</html>
+
+
+
