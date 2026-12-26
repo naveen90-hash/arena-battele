@@ -63,6 +63,12 @@
       statusBox.innerText = data.message;
       if (res.ok) e.target.reset();
     });
+    const orderRes = await fetch('/api/create-order', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ amount })
+});
+
   </script>
 </body>
 </html>

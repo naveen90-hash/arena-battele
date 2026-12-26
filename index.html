@@ -192,6 +192,8 @@
     <div class="logo">⚡ Apex<span>Arena</span></div>
     <div class="nav-right">
       <div class="wallet">Wallet: ₹100</div>
+      <a href="wallet.html" class="wallet" style="text-decoration: none; cursor: pointer;">Wallet: ₹100</a>
+
       <a href="login.html" class="btn-nav">Login / Sign Up</a>
     </div>
   </header>
@@ -204,12 +206,13 @@
       <a href="#" class="tab active">All Games</a>
       <a href="#" class="tab">Free Fire</a>
       <a href="#" class="tab">BGMI</a>
+
     </div>
   </section>
-
-  <!-- Tournaments Grid -->
+>
   <main class="container">
     <div class="grid">
+    
 
       <!-- Card 1: Free Fire -->
       <div class="card">
@@ -224,8 +227,8 @@
         <div class="slots">Slots: 32 / 48 Joined</div>
         <a href="join.html" class="btn-join">Join (₹20)</a>
       </div>
+      
 
-      <!-- Card 2: BGMI -->
       <div class="card">
         <span class="badge bgmi">BGMI • Squad</span>
         <h3>Erangel Pro Scrims</h3>
@@ -239,7 +242,7 @@
         <a href="join.html" class="btn-join">Join (₹30)</a>
       </div>
 
-      <!-- Card 3: Free Fire Solo -->
+      
       <div class="card">
         <span class="badge ff">Free Fire • Solo</span>
         <h3>Free Solo Rush</h3>
@@ -288,6 +291,8 @@
                 <div><strong>Slots:</strong> ${m.slotsFilled}/${m.maxSlots}</div>
               </div>
               <a href="join.html?id=${m.id}" class="btn-join">Join (${feeText})</a>
+              <a href="wallet.html">Wallet</a>
+
             </div>
           `;
         });

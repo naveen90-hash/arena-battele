@@ -128,6 +128,15 @@ function openProfileModal() {
 function closeProfileModal() {
   document.getElementById('profile-modal').classList.add('hidden');
 }
+function getRazorpay() {
+  if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) {
+    return null;
+  }
+  return new Razorpay({
+    key_id: process.env.RAZORPAY_KEY_ID,
+    key_secret: process.env.RAZORPAY_KEY_SECRET
+  });
+}
 
 function saveProfile() {
   const ign = document.getElementById('ign-input').value;
@@ -139,6 +148,7 @@ function saveProfile() {
   alert(`Saved profile for ${ign}!`);
   closeProfileModal();
 }
+
 
 // Initial render
 renderTournaments();
